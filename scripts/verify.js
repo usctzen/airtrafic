@@ -19,11 +19,41 @@ const Projection = require('../src/geo/projection.js');
 const WorldContinents = require('../src/data/world-continents.js');
 const spec = JSON.parse(fs.readFileSync(path.join(rootDir, 'air_trafic_spec.json'), 'utf8'));
 
-// 0. Vérification stricte de l'absence de saut antiméridien dans les continents
+// 0. Vérification stricte de l'absence de saut antiméridien + présence des continents sous les 25 aéroports
+const worldLandPolys = WorldContinents.LANDMASS_POLYGONS.map((poly) =>
+  poly.map(([lon, lat]) => {
+    const w = Projection.geoToWorld(lat, lon);
+    return [w.x, w.y];
+  })
+);
 for (const poly of WorldContinents.LANDMASS_POLYGONS) {
   for (let i = 1; i < poly.length; i++) {
     const dlon = Math.abs(poly[i][0] - poly[i - 1][0]);
     assert(dlon <= 30, `Saut antiméridien détecté dans world-continents.js: ${poly[i - 1]} -> ${poly[i]}`);
+  }
+}
+function pointInPoly(x, y, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1];
+    const xj = poly[j][0], yj = poly[j][1];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+for (const ap of BoardData.ALL_AIRPORTS) {
+  const w = Projection.geoToWorld(ap.lat, ap.lon);
+  const inside = worldLandPolys.some((p) => pointInPoly(w.x, w.y, p));
+  if (!inside) {
+    let minDist = Infinity;
+    for (const p of worldLandPolys) {
+      for (let i = 0; i < p.length - 1; i++) {
+        minDist = Math.min(minDist, Projection.distToSegment(w.x, w.y, p[i][0], p[i][1], p[i + 1][0], p[i + 1][1]));
+      }
+    }
+    assert(minDist <= 18, `Aéroport ${ap.code} trop éloigné des continents (${minDist.toFixed(1)}px) !`);
   }
 }
 
