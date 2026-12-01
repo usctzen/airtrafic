@@ -11,21 +11,31 @@
     <!-- Bandeau supérieur d'information -->
     <header id="top-bar">
       <div class="brand">AIR <span>TRAFIC</span> <small>NATHAN 1974</small></div>
-      <div class="status-info">25 Aéroports (6 Bases + 19 Escales)</div>
-      <div class="hint">Molette : Zoom sur pointeur • Clic-glisser : Déplacer</div>
+      <div class="status-info">25 Aéroports (6 Bases + 19 Escales) • 43 Liaisons</div>
+      <div class="hint">Molette / Pincement : Zoom • Glisser : Déplacer</div>
     </header>
 
-    <!-- Toile Radar Canvas -->
-    <canvas id="radar-canvas"></canvas>
+    <!-- Scène Double-Canvas (Plateau statique mis en cache + Surcouche dynamique) -->
+    <main id="canvas-stage">
+      <canvas id="board-canvas"></canvas>
+      <canvas id="overlay-canvas"></canvas>
 
-    <!-- Contrôles caméra -->
-    <div class="camera-controls">
-      <button id="btn-zoom-in" title="Zoom avant">+</button>
-      <button id="btn-zoom-out" title="Zoom arrière">−</button>
-      <button id="btn-reset" title="Réinitialiser la vue">⟲ Reset</button>
-    </div>
+      <!-- Contrôles caméra -->
+      <div class="camera-controls">
+        <button id="btn-zoom-in" type="button" title="Zoom avant" aria-label="Zoom avant">+</button>
+        <button id="btn-zoom-out" type="button" title="Zoom arrière" aria-label="Zoom arrière">−</button>
+        <button id="btn-reset" type="button" title="Réinitialiser la vue">⟲ Reset</button>
+      </div>
+    </main>
   </div>
 
-  <script src="app.js"></script>
+  <!-- Architecture modulaire compatible double-clic local (file://) et serveur HTTP -->
+  <script defer src="src/data/board-data.js"></script>
+  <script defer src="src/core/graph.js"></script>
+  <script defer src="src/geo/projection.js"></script>
+  <script defer src="src/ui/cursors.js"></script>
+  <script defer src="src/radar/camera.js"></script>
+  <script defer src="src/radar/renderer.js"></script>
+  <script defer src="src/main.js"></script>
 </body>
 </html>
