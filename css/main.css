@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg-primary: #050b14;
+  --bg-secondary: #091524;
+  --bg-panel: rgba(9, 21, 36, 0.88);
+  --bg-panel-solid: #0c1c2e;
+  --bg-card: rgba(14, 30, 50, 0.75);
+  --border-color: rgba(0, 210, 255, 0.22);
+  --border-active: #00f0a8;
+  --text-primary: #ecf7fa;
+  --text-muted: #8ca8be;
+  --text-bright: #ffffff;
+  
+  --color-cyan: #00d2ff;
+  --color-green: #00f0a8;
+  --color-gold: #fbbf24;
+  --color-red: #f43f5e;
+  --color-purple: #a855f7;
+
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-display: 'Rajdhani', sans-serif;
+
+  --shadow-neon-cyan: 0 0 12px rgba(0, 210, 255, 0.4);
+  --shadow-neon-green: 0 0 12px rgba(0, 240, 168, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+/* Grille principale de l'application */
+#app-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* Header supérieur */
+#top-header {
+  height: 52px;
+  background: var(--bg-panel-solid);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-bright);
+  text-shadow: var(--shadow-neon-cyan);
+}
+
+.brand-title span {
+  color: var(--color-cyan);
+}
+
+.brand-subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+}
+
+/* Statut du tour */
+.turn-status-section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hud-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: bold;
+  background: rgba(0, 210, 255, 0.15);
+  border: 1px solid var(--color-cyan);
+  color: var(--color-cyan);
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.active-player-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.player-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+
+.player-tag.human {
+  background: rgba(0, 240, 168, 0.2);
+  color: var(--color-green);
+  border: 1px solid var(--color-green);
+}
+
+.player-tag.bot {
+  background: rgba(251, 191, 36, 0.2);
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold);
+}
+
+/* Outils du header */
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.speed-control-group {
+  display: flex;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.speed-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.speed-btn:hover {
+  background: rgba(0, 210, 255, 0.2);
+  color: var(--text-bright);
+}
+
+.speed-btn.active {
+  background: var(--color-cyan);
+  color: #000;
+  font-weight: bold;
+}
+
+.btn-header-tool {
+  background: rgba(0, 210, 255, 0.08);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-header-tool:hover {
+  border-color: var(--color-cyan);
+  background: rgba(0, 210, 255, 0.2);
+  color: var(--text-bright);
+}
+
+.btn-header-tool.muted {
+  color: var(--color-red);
+  border-color: var(--color-red);
+}
+
+/* Corps principal */
+#main-view {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Barres de défilement personnalisées */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 10, 20, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 210, 255, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyan);
+}

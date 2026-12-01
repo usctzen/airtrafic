@@ -1,0 +1,959 @@
+{
+  "project": {
+    "name": "Air Trafic",
+    "edition": "Fernand Nathan, 1974",
+    "type": "Digital Interactive Radar Board Game",
+    "credits": "SUR UNE IDÉE DE ZEVIOKKE • ÉCRITURE PAR GOOGLE ANTIGRAVITY"
+  },
+  "rules": {
+    "absolute_routes_rule": "Toutes les lignes dessinées sont des routes et aucun avion ne peut voler en dehors d'une route.",
+    "hubs_count": 6,
+    "secondary_airports_count": 19,
+    "total_airports": 25,
+    "route_total_width_px": 12
+  },
+  "airlines": [
+    {
+      "code": "AF",
+      "name": "Air France",
+      "color": "#0077ff",
+      "colorName": "Bleu",
+      "hubCode": "PAR",
+      "hubName": "Paris",
+      "textColor": "#ffffff"
+    },
+    {
+      "code": "BA",
+      "name": "British Airways",
+      "color": "#4e230c",
+      "colorName": "Marron",
+      "hubCode": "LON",
+      "hubName": "Londres",
+      "textColor": "#ffffff"
+    },
+    {
+      "code": "AA",
+      "name": "American Airlines",
+      "color": "#ff6600",
+      "colorName": "Orange",
+      "hubCode": "NYC",
+      "hubName": "New York",
+      "textColor": "#000000"
+    },
+    {
+      "code": "AI",
+      "name": "Air India",
+      "color": "#10b981",
+      "colorName": "Vert",
+      "hubCode": "DEL",
+      "hubName": "Delhi",
+      "textColor": "#000000"
+    },
+    {
+      "code": "JA",
+      "name": "Japan Airlines",
+      "color": "#ffd000",
+      "colorName": "Jaune",
+      "hubCode": "TYO",
+      "hubName": "Tokyo",
+      "textColor": "#000000"
+    },
+    {
+      "code": "QA",
+      "name": "Qantas",
+      "color": "#9933ff",
+      "colorName": "Violet",
+      "hubCode": "SYD",
+      "hubName": "Sydney",
+      "textColor": "#ffffff"
+    }
+  ],
+  "airports": {
+    "hubs": [
+      {
+        "code": "LON",
+        "name": "Londres",
+        "country": "Royaume-Uni",
+        "airline": "British Airways",
+        "color": "#4e230c",
+        "textColor": "#ffffff",
+        "isJointEurope": true,
+        "jointPosition": "top"
+      },
+      {
+        "code": "PAR",
+        "name": "Paris",
+        "country": "France",
+        "airline": "Air France",
+        "color": "#0077ff",
+        "textColor": "#ffffff",
+        "isJointEurope": true,
+        "jointPosition": "bottom"
+      },
+      {
+        "code": "NYC",
+        "name": "New York",
+        "country": "États-Unis",
+        "lat": 40.6413,
+        "lon": -73.7781,
+        "airline": "American Airlines",
+        "color": "#ff6600",
+        "textColor": "#000000"
+      },
+      {
+        "code": "DEL",
+        "name": "Delhi",
+        "country": "Inde",
+        "lat": 28.5562,
+        "lon": 77.1,
+        "airline": "Air India",
+        "color": "#10b981",
+        "textColor": "#000000"
+      },
+      {
+        "code": "TYO",
+        "name": "Tokyo",
+        "country": "Japon",
+        "lat": 35.5494,
+        "lon": 139.7798,
+        "airline": "Japan Airlines",
+        "color": "#ffd000",
+        "textColor": "#000000"
+      },
+      {
+        "code": "SYD",
+        "name": "Sydney",
+        "country": "Australie",
+        "lat": -33.9399,
+        "lon": 151.1753,
+        "airline": "Qantas",
+        "color": "#9933ff",
+        "textColor": "#ffffff"
+      }
+    ],
+    "joint_europe_coordinates": {
+      "lat": 50.24,
+      "lon": 1.05
+    },
+    "secondary": [
+      {
+        "code": "ANC",
+        "name": "Anchorage",
+        "country": "Alaska (USA)",
+        "lat": 61.1743,
+        "lon": -149.9963
+      },
+      {
+        "code": "HNU",
+        "name": "Honolulu",
+        "country": "Hawaii (USA)",
+        "lat": 21.3187,
+        "lon": -157.9224
+      },
+      {
+        "code": "LAX",
+        "name": "Los Angeles",
+        "country": "États-Unis",
+        "lat": 33.9416,
+        "lon": -118.4085
+      },
+      {
+        "code": "MEX",
+        "name": "Mexico",
+        "country": "Mexique",
+        "lat": 19.4361,
+        "lon": -99.0719
+      },
+      {
+        "code": "PTP",
+        "name": "Pointe-à-Pitre",
+        "country": "Guadeloupe",
+        "lat": 16.2653,
+        "lon": -61.5318
+      },
+      {
+        "code": "LIM",
+        "name": "Lima",
+        "country": "Pérou",
+        "lat": -12.0219,
+        "lon": -77.1143
+      },
+      {
+        "code": "BUE",
+        "name": "Buenos Aires",
+        "country": "Argentine",
+        "lat": -34.8222,
+        "lon": -58.5358
+      },
+      {
+        "code": "RIO",
+        "name": "Rio de Janeiro",
+        "country": "Brésil",
+        "lat": -22.8089,
+        "lon": -43.2436
+      },
+      {
+        "code": "DKA",
+        "name": "Dakar",
+        "country": "Sénégal",
+        "lat": 14.7397,
+        "lon": -17.4902
+      },
+      {
+        "code": "BZV",
+        "name": "Brazzaville",
+        "country": "Congo",
+        "lat": -4.2517,
+        "lon": 15.253
+      },
+      {
+        "code": "JOH",
+        "name": "Johannesburg",
+        "country": "Afrique du Sud",
+        "lat": -26.1367,
+        "lon": 28.2411
+      },
+      {
+        "code": "TNR",
+        "name": "Tananarive",
+        "country": "Madagascar",
+        "lat": -18.7969,
+        "lon": 47.4788
+      },
+      {
+        "code": "JIB",
+        "name": "Djibouti",
+        "country": "Djibouti",
+        "lat": 11.5473,
+        "lon": 43.1594
+      },
+      {
+        "code": "MOW",
+        "name": "Moscou",
+        "country": "Russie",
+        "lat": 55.7558,
+        "lon": 37.6173
+      },
+      {
+        "code": "HKG",
+        "name": "Hong-Kong",
+        "country": "Hong-Kong",
+        "lat": 22.308,
+        "lon": 113.9185
+      },
+      {
+        "code": "SIN",
+        "name": "Singapour",
+        "country": "Singapour",
+        "lat": 1.3644,
+        "lon": 103.9915
+      },
+      {
+        "code": "PPT",
+        "name": "Papeete",
+        "country": "Polynésie française",
+        "lat": -17.5534,
+        "lon": -149.6072
+      },
+      {
+        "code": "PER",
+        "name": "Perth",
+        "country": "Australie",
+        "lat": -31.9385,
+        "lon": 115.9672
+      },
+      {
+        "code": "OAK",
+        "name": "Auckland",
+        "country": "Nouvelle-Zélande",
+        "lat": -37.0082,
+        "lon": 174.785
+      }
+    ]
+  },
+  "routes": {
+    "main_black_routes_free": [
+      {
+        "from": "EUR",
+        "to": "NYC",
+        "colors": [
+          "#08121e"
+        ]
+      },
+      {
+        "from": "EUR",
+        "to": "DEL",
+        "colors": [
+          "#08121e"
+        ]
+      },
+      {
+        "from": "NYC",
+        "to": "ANC",
+        "colors": [
+          "#08121e"
+        ]
+      },
+      {
+        "from": "DEL",
+        "to": "HKG",
+        "colors": [
+          "#08121e"
+        ]
+      },
+      {
+        "from": "HKG",
+        "to": "SYD",
+        "colors": [
+          "#08121e"
+        ]
+      },
+      {
+        "from": "HKG",
+        "to": "TYO",
+        "colors": [
+          "#08121e"
+        ]
+      }
+    ],
+    "royalty_concession_routes": [
+      {
+        "from": "NYC",
+        "to": "DKA",
+        "airlines": [
+          "AA"
+        ],
+        "colors": [
+          "#ff6600"
+        ]
+      },
+      {
+        "from": "DKA",
+        "to": "BZV",
+        "airlines": [
+          "AA"
+        ],
+        "colors": [
+          "#ff6600"
+        ]
+      },
+      {
+        "from": "BZV",
+        "to": "JOH",
+        "airlines": [
+          "AA"
+        ],
+        "colors": [
+          "#ff6600"
+        ]
+      },
+      {
+        "from": "EUR",
+        "to": "DKA",
+        "airlines": [
+          "AF"
+        ],
+        "colors": [
+          "#0077ff"
+        ]
+      },
+      {
+        "from": "DKA",
+        "to": "RIO",
+        "airlines": [
+          "AF"
+        ],
+        "colors": [
+          "#0077ff"
+        ]
+      },
+      {
+        "from": "NYC",
+        "to": "MEX",
+        "airlines": [
+          "AF"
+        ],
+        "colors": [
+          "#0077ff"
+        ]
+      },
+      {
+        "from": "MEX",
+        "to": "PTP",
+        "airlines": [
+          "AF"
+        ],
+        "colors": [
+          "#0077ff"
+        ]
+      },
+      {
+        "from": "PTP",
+        "to": "LIM",
+        "airlines": [
+          "AF"
+        ],
+        "colors": [
+          "#0077ff"
+        ]
+      },
+      {
+        "from": "LIM",
+        "to": "BUE",
+        "airlines": [
+          "AF"
+        ],
+        "colors": [
+          "#0077ff"
+        ]
+      },
+      {
+        "from": "RIO",
+        "to": "BUE",
+        "airlines": [
+          "AA",
+          "AF"
+        ],
+        "colors": [
+          "#ff6600",
+          "#0077ff"
+        ]
+      },
+      {
+        "from": "LAX",
+        "to": "PPT",
+        "airlines": [
+          "AA"
+        ],
+        "colors": [
+          "#ff6600"
+        ]
+      },
+      {
+        "from": "PPT",
+        "to": "HNU",
+        "airlines": [
+          "AA"
+        ],
+        "colors": [
+          "#ff6600"
+        ]
+      },
+      {
+        "from": "PTP",
+        "to": "RIO",
+        "airlines": [
+          "AA"
+        ],
+        "colors": [
+          "#ff6600"
+        ]
+      },
+      {
+        "from": "ANC",
+        "to": "HNU",
+        "airlines": [
+          "JA"
+        ],
+        "colors": [
+          "#ffd000"
+        ]
+      },
+      {
+        "from": "TYO",
+        "to": "SYD",
+        "airlines": [
+          "JA"
+        ],
+        "colors": [
+          "#ffd000"
+        ]
+      },
+      {
+        "from": "MOW",
+        "to": "DEL",
+        "airlines": [
+          "AI"
+        ],
+        "colors": [
+          "#10b981"
+        ]
+      },
+      {
+        "from": "DEL",
+        "to": "TNR",
+        "airlines": [
+          "AI"
+        ],
+        "colors": [
+          "#10b981"
+        ]
+      },
+      {
+        "from": "EUR",
+        "to": "MOW",
+        "airlines": [
+          "AF",
+          "QA",
+          "JA",
+          "AI",
+          "BA"
+        ],
+        "colors": [
+          "#0077ff",
+          "#9933ff",
+          "#ffd000",
+          "#10b981",
+          "#4e230c"
+        ]
+      },
+      {
+        "from": "MOW",
+        "to": "TYO",
+        "airlines": [
+          "AF",
+          "QA",
+          "JA",
+          "AI",
+          "BA"
+        ],
+        "colors": [
+          "#0077ff",
+          "#9933ff",
+          "#ffd000",
+          "#10b981",
+          "#4e230c"
+        ]
+      },
+      {
+        "from": "DEL",
+        "to": "TYO",
+        "airlines": [
+          "BA",
+          "JA",
+          "AI",
+          "QA"
+        ],
+        "colors": [
+          "#4e230c",
+          "#ffd000",
+          "#10b981",
+          "#9933ff"
+        ]
+      },
+      {
+        "from": "DEL",
+        "to": "SIN",
+        "airlines": [
+          "AF",
+          "QA",
+          "JA",
+          "AI",
+          "BA"
+        ],
+        "colors": [
+          "#0077ff",
+          "#9933ff",
+          "#ffd000",
+          "#10b981",
+          "#4e230c"
+        ]
+      },
+      {
+        "from": "TNR",
+        "to": "PER",
+        "airlines": [
+          "QA"
+        ],
+        "colors": [
+          "#9933ff"
+        ]
+      },
+      {
+        "from": "PER",
+        "to": "SYD",
+        "airlines": [
+          "QA",
+          "JA",
+          "AI",
+          "BA",
+          "AA"
+        ],
+        "colors": [
+          "#9933ff",
+          "#ffd000",
+          "#10b981",
+          "#4e230c",
+          "#ff6600"
+        ]
+      },
+      {
+        "from": "SYD",
+        "to": "OAK",
+        "airlines": [
+          "AI",
+          "AA"
+        ],
+        "colors": [
+          "#10b981",
+          "#ff6600"
+        ]
+      },
+      {
+        "from": "DEL",
+        "to": "JIB",
+        "airlines": [
+          "AI",
+          "JA"
+        ],
+        "colors": [
+          "#10b981",
+          "#ffd000"
+        ]
+      },
+      {
+        "from": "JIB",
+        "to": "TNR",
+        "airlines": [
+          "AF",
+          "BA"
+        ],
+        "colors": [
+          "#0077ff",
+          "#4e230c"
+        ]
+      },
+      {
+        "from": "EUR",
+        "to": "JIB",
+        "airlines": [
+          "AF",
+          "JA",
+          "AI",
+          "BA"
+        ],
+        "colors": [
+          "#0077ff",
+          "#ffd000",
+          "#10b981",
+          "#4e230c"
+        ]
+      },
+      {
+        "from": "JOH",
+        "to": "TNR",
+        "airlines": [
+          "BA",
+          "QA",
+          "AI"
+        ],
+        "colors": [
+          "#4e230c",
+          "#9933ff",
+          "#10b981"
+        ]
+      },
+      {
+        "from": "PTP",
+        "to": "NYC",
+        "airlines": [
+          "AA",
+          "BA"
+        ],
+        "colors": [
+          "#ff6600",
+          "#4e230c"
+        ]
+      },
+      {
+        "from": "NYC",
+        "to": "LAX",
+        "airlines": [
+          "QA",
+          "JA",
+          "AA"
+        ],
+        "colors": [
+          "#9933ff",
+          "#ffd000",
+          "#ff6600"
+        ]
+      },
+      {
+        "from": "MEX",
+        "to": "PPT",
+        "airlines": [
+          "QA"
+        ],
+        "colors": [
+          "#9933ff"
+        ]
+      },
+      {
+        "from": "SIN",
+        "to": "PER",
+        "airlines": [
+          "BA",
+          "AI",
+          "QA"
+        ],
+        "colors": [
+          "#4e230c",
+          "#10b981",
+          "#9933ff"
+        ]
+      }
+    ],
+    "pacific_transoceanic_cut_routes": [
+      {
+        "name": "ANC ⇄ TYO",
+        "isFree": true,
+        "colors": [
+          "#08121e"
+        ],
+        "segments": [
+          {
+            "from": "ANC",
+            "dest": "TYO",
+            "start": {
+              "lat": 61.1743,
+              "lon": -149.9963
+            },
+            "mid": {
+              "lat": 56,
+              "lon": -170
+            },
+            "end": {
+              "lat": 53,
+              "lon": -180
+            }
+          },
+          {
+            "from": "TYO",
+            "dest": "ANC",
+            "start": {
+              "lat": 35.5494,
+              "lon": 139.7798
+            },
+            "mid": {
+              "lat": 44,
+              "lon": 165
+            },
+            "end": {
+              "lat": 48,
+              "lon": 180
+            }
+          }
+        ]
+      },
+      {
+        "name": "TYO ⇄ HNU",
+        "airlines": [
+          "AA",
+          "QA",
+          "JA",
+          "BA"
+        ],
+        "colors": [
+          "#ff6600",
+          "#9933ff",
+          "#ffd000",
+          "#4e230c"
+        ],
+        "segments": [
+          {
+            "from": "TYO",
+            "dest": "HNU",
+            "start": {
+              "lat": 35.5494,
+              "lon": 139.7798
+            },
+            "mid": {
+              "lat": 30,
+              "lon": 165
+            },
+            "end": {
+              "lat": 27,
+              "lon": 180
+            }
+          },
+          {
+            "from": "HNU",
+            "dest": "TYO",
+            "start": {
+              "lat": 21.3187,
+              "lon": -157.9224
+            },
+            "mid": {
+              "lat": 24,
+              "lon": -173
+            },
+            "end": {
+              "lat": 25,
+              "lon": -180
+            }
+          }
+        ]
+      },
+      {
+        "name": "SYD ⇄ HNU",
+        "airlines": [
+          "AA",
+          "QA",
+          "JA"
+        ],
+        "colors": [
+          "#ff6600",
+          "#9933ff",
+          "#ffd000"
+        ],
+        "segments": [
+          {
+            "from": "SYD",
+            "dest": "HNU",
+            "start": {
+              "lat": -33.9399,
+              "lon": 151.1753
+            },
+            "mid": {
+              "lat": -12,
+              "lon": 165
+            },
+            "end": {
+              "lat": -4,
+              "lon": 180
+            }
+          },
+          {
+            "from": "HNU",
+            "dest": "SYD",
+            "start": {
+              "lat": 21.3187,
+              "lon": -157.9224
+            },
+            "mid": {
+              "lat": 8,
+              "lon": -170
+            },
+            "end": {
+              "lat": 0,
+              "lon": -180
+            }
+          }
+        ]
+      },
+      {
+        "name": "SYD ⇄ PPT",
+        "airlines": [
+          "QA",
+          "AI"
+        ],
+        "colors": [
+          "#9933ff",
+          "#10b981"
+        ],
+        "segments": [
+          {
+            "from": "SYD",
+            "dest": "PPT",
+            "start": {
+              "lat": -33.9399,
+              "lon": 151.1753
+            },
+            "mid": {
+              "lat": -27,
+              "lon": 168
+            },
+            "end": {
+              "lat": -24,
+              "lon": 180
+            }
+          },
+          {
+            "from": "PPT",
+            "dest": "SYD",
+            "start": {
+              "lat": -17.5534,
+              "lon": -149.6072
+            },
+            "mid": {
+              "lat": -20,
+              "lon": -168
+            },
+            "end": {
+              "lat": -21,
+              "lon": -180
+            }
+          }
+        ]
+      },
+      {
+        "name": "OAK ⇄ PPT",
+        "airlines": [
+          "AI",
+          "AA"
+        ],
+        "colors": [
+          "#10b981",
+          "#ff6600"
+        ],
+        "segments": [
+          {
+            "from": "OAK",
+            "dest": "PPT",
+            "start": {
+              "lat": -37.0082,
+              "lon": 174.785
+            },
+            "mid": {
+              "lat": -37.5,
+              "lon": 178.5
+            },
+            "end": {
+              "lat": -37.5,
+              "lon": 180
+            }
+          },
+          {
+            "from": "PPT",
+            "dest": "OAK",
+            "start": {
+              "lat": -17.5534,
+              "lon": -149.6072
+            },
+            "mid": {
+              "lat": -28,
+              "lon": -165
+            },
+            "end": {
+              "lat": -33,
+              "lon": -180
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "graphics_and_ui_spec": {
+    "world_dimensions": {
+      "width": 2600,
+      "height": 1650
+    },
+    "map_projection": "Miller Cylindrical Stretched (-65°S to 75°N, -180°W to 180°E)",
+    "route_rendering": {
+      "total_width_px": 12,
+      "multi_stripe_rule": "Largeur par bande = 12 / N, offset = -6 + (i + 0.5) * (12 / N)",
+      "transpacific_cut_rule": "Segment plein + 3 points de suspension arrondis (dashLen=7px, dashGap=7px) + libellé orienté vers [NOM] [CODE]"
+    },
+    "hub_rendering": {
+      "square_size_px": 30,
+      "europe_double_square": "Carré unique divisé en deux (LON en haut marron / PAR en bas bleu)"
+    },
+    "secondary_airport_rendering": {
+      "circle_radius_px": 14,
+      "style": "Rond blanc opaque, bordure foncée, texte noir"
+    },
+    "cursor": "Flèche 3D bleue symétrique avec reflets, crête centrale lumineuse et ombre portée (halo doré au survol)",
+    "tooltip": "Affichage au survol des aéroports et des routes avec détails des royalties et pastilles carrées sans mention textuelle de couleur"
+  }
+}

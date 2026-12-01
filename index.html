@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Trafic (Nathan, 1974) - Radar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="radar-wrapper">
+    <!-- Bandeau supérieur d'information -->
+    <header id="top-bar">
+      <div class="brand">AIR <span>TRAFIC</span> <small>NATHAN 1974</small></div>
+      <div class="status-info">25 Aéroports (6 Bases + 19 Escales)</div>
+      <div class="hint">Molette : Zoom sur pointeur • Clic-glisser : Déplacer</div>
+    </header>
+
+    <!-- Toile Radar Canvas -->
+    <canvas id="radar-canvas"></canvas>
+
+    <!-- Contrôles caméra -->
+    <div class="camera-controls">
+      <button id="btn-zoom-in" title="Zoom avant">+</button>
+      <button id="btn-zoom-out" title="Zoom arrière">−</button>
+      <button id="btn-reset" title="Réinitialiser la vue">⟲ Reset</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
