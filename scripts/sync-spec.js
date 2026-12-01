@@ -107,7 +107,7 @@ const spec = {
       max_lat: BOARD_CONFIG.MAX_LAT
     },
     map_projection: `Miller Cylindrical Stretched (${BOARD_CONFIG.MIN_LAT}°S to ${BOARD_CONFIG.MAX_LAT}°N, ${BOARD_CONFIG.MIN_LON}°W to ${BOARD_CONFIG.MAX_LON}°E with Pacific margins)`,
-    world_background: 'Contours vectoriels légers des continents, grandes îles et graticules pré-compilés en Path2D sur #board-canvas',
+    world_background: 'Contours géographiques réels Natural Earth 110m (126 masses terrestres, domaine public) en trame de points (CanvasPattern 4x) sur Path2D pré-compilé (#board-canvas)',
     rendering_architecture: 'Dual layered Canvas (#board-canvas static cache + #overlay-canvas on-demand dirty rendering, 0% idle CPU)',
     route_rendering: {
       total_width_px: BOARD_CONFIG.ROUTE_TOTAL_WIDTH,

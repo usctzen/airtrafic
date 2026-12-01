@@ -69,8 +69,40 @@
       this.overlayDirty = true;
       this.rafScheduled = false;
 
-      // Pré-compilation unique des continents et graticules dans l'espace monde (ultra-rapide au zoom/pan)
+      // Pré-compilation unique des continents, graticules et motif de trame à points
       this.initWorldMapGeometry();
+      this.landDotPattern = this.createLandDotPattern();
+    }
+
+    /**
+     * Crée un motif répétitif de points circulaires suréchantillonné (4x) pour obtenir
+     * une carte du monde en trame de points nette à tous les niveaux de zoom.
+     */
+    createLandDotPattern() {
+      if (typeof document === 'undefined' || typeof document.createElement !== 'function') {
+        return null;
+      }
+      const oversample = 4;
+      const spacing = BOARD_CONFIG.LAND_DOT_SPACING || 9;
+      const radius = BOARD_CONFIG.LAND_DOT_RADIUS || 2.55;
+      const tileSize = spacing * oversample;
+
+      const tile = document.createElement('canvas');
+      tile.width = tileSize;
+      tile.height = tileSize;
+      const tctx = tile.getContext('2d');
+      if (!tctx) return null;
+
+      tctx.fillStyle = BOARD_CONFIG.COLOR_LAND_DOT;
+      tctx.beginPath();
+      tctx.arc(tileSize / 2, tileSize / 2, radius * oversample, 0, Math.PI * 2);
+      tctx.fill();
+
+      const pattern = this.boardCtx.createPattern ? this.boardCtx.createPattern(tile, 'repeat') : null;
+      if (pattern && typeof pattern.setTransform === 'function' && typeof DOMMatrix !== 'undefined') {
+        pattern.setTransform(new DOMMatrix().scale(1 / oversample));
+      }
+      return pattern;
     }
 
     initWorldMapGeometry() {
@@ -448,18 +480,27 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // 2. Continents et îles (rendu GPU direct en 1 seul appel via Path2D pré-compilé)
+      // 2. Continents réels Natural Earth en trame de points (rendu GPU direct via Path2D + CanvasPattern)
       ctx.save();
       ctx.translate(w / 2 - this.camera.x * zoom, h / 2 - this.camera.y * zoom);
       ctx.scale(zoom, zoom);
 
-      ctx.fillStyle = BOARD_CONFIG.COLOR_LAND_FILL;
       ctx.strokeStyle = BOARD_CONFIG.COLOR_LAND_STROKE;
-      ctx.lineWidth = 1.15 / zoom;
+      ctx.lineWidth = 0.9 / zoom;
       ctx.lineJoin = 'round';
 
       if (this.continentsPath2D) {
+        // Légère teinte de fond pour garder lisibles les petites îles et péninsules fines
+        ctx.fillStyle = BOARD_CONFIG.COLOR_LAND_TINT;
         ctx.fill(this.continentsPath2D);
+
+        // Trame de points circulaires haute netteté
+        if (this.landDotPattern) {
+          ctx.fillStyle = this.landDotPattern;
+          ctx.fill(this.continentsPath2D);
+        }
+
+        // Trait de côte discret
         ctx.stroke(this.continentsPath2D);
       } else {
         ctx.beginPath();
@@ -471,6 +512,7 @@
           }
           ctx.closePath();
         }
+        ctx.fillStyle = BOARD_CONFIG.COLOR_LAND_TINT;
         ctx.fill();
         ctx.stroke();
       }
