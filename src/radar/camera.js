@@ -18,7 +18,7 @@
       this.onDragStateChange = callbacks.onDragStateChange || (() => {});
 
       this.x = BOARD_CONFIG.WORLD_WIDTH / 2;
-      this.y = BOARD_CONFIG.WORLD_HEIGHT * 0.47;
+      this.y = BOARD_CONFIG.WORLD_HEIGHT * 0.52;
       this.zoom = 1.0;
       this.minZoom = 0.38;
       this.maxZoom = 5.0;
@@ -44,7 +44,7 @@
 
     resetView() {
       this.x = BOARD_CONFIG.WORLD_WIDTH / 2;
-      this.y = BOARD_CONFIG.WORLD_HEIGHT * 0.47;
+      this.y = BOARD_CONFIG.WORLD_HEIGHT * 0.52;
 
       const scaleX = (this.viewportWidth - 64) / BOARD_CONFIG.WORLD_WIDTH;
       const scaleY = (this.viewportHeight - 72) / BOARD_CONFIG.WORLD_HEIGHT;

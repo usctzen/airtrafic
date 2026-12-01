@@ -14,13 +14,13 @@
   };
 
   const BOARD_CONFIG = {
-    // Dimensions du planisphère virtuel (échelle longitudinale identique ~6.67 px/° avec marges Pacifique Ouest/Est)
+    // Dimensions du planisphère au vrai ratio 1:1 de la projection de Miller (sans étirement vertical)
     WORLD_WIDTH: 2580,
-    WORLD_HEIGHT: 1650,
+    WORLD_HEIGHT: 1230,
     MIN_LON: -192,
     MAX_LON: 195,
-    MIN_LAT: -65,
-    MAX_LAT: 75,
+    MIN_LAT: -60,
+    MAX_LAT: 84,
 
     // Rendu des routes et des pions (tailles nominales à zoom = 1.0)
     ROUTE_TOTAL_WIDTH: 12,
@@ -29,11 +29,11 @@
     COLOR_ROUTE_CASING: 'rgba(195, 230, 255, 0.48)',
     COLOR_BOARD_BG: '#16263b',
     COLOR_OUTSIDE_BG: '#101c2b',
-    COLOR_LAND_TINT: 'rgba(34, 58, 86, 0.34)',
-    COLOR_LAND_DOT: 'rgba(158, 204, 236, 0.44)',
-    COLOR_LAND_STROKE: 'rgba(120, 188, 232, 0.24)',
-    LAND_DOT_SPACING: 9,
-    LAND_DOT_RADIUS: 2.55,
+    COLOR_LAND_TINT: 'rgba(34, 58, 86, 0.30)',
+    COLOR_LAND_DOT: 'rgba(158, 204, 236, 0.46)',
+    COLOR_LAND_STROKE: 'rgba(120, 188, 232, 0.22)',
+    LAND_DOT_SPACING: 8,
+    LAND_DOT_RADIUS: 2.25,
 
     HUB_SQUARE_SIZE: 44,
     EUROPE_BOX_SIZE: 54,

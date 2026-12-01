@@ -16,7 +16,16 @@ const rootDir = path.join(__dirname, '..');
 const BoardData = require('../src/data/board-data.js');
 const BoardGraph = require('../src/core/graph.js');
 const Projection = require('../src/geo/projection.js');
+const WorldContinents = require('../src/data/world-continents.js');
 const spec = JSON.parse(fs.readFileSync(path.join(rootDir, 'air_trafic_spec.json'), 'utf8'));
+
+// 0. Vérification stricte de l'absence de saut antiméridien dans les continents
+for (const poly of WorldContinents.LANDMASS_POLYGONS) {
+  for (let i = 1; i < poly.length; i++) {
+    const dlon = Math.abs(poly[i][0] - poly[i - 1][0]);
+    assert(dlon <= 30, `Saut antiméridien détecté dans world-continents.js: ${poly[i - 1]} -> ${poly[i]}`);
+  }
+}
 
 // 1. Parité données <-> air_trafic_spec.json
 assert.strictEqual(BoardData.MAIN_AIRPORTS.length, 6, 'Doit compter 6 hubs principaux');

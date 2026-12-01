@@ -1016,13 +1016,13 @@
   "graphics_and_ui_spec": {
     "world_dimensions": {
       "width": 2580,
-      "height": 1650,
+      "height": 1230,
       "min_lon": -192,
       "max_lon": 195,
-      "min_lat": -65,
-      "max_lat": 75
+      "min_lat": -60,
+      "max_lat": 84
     },
-    "map_projection": "Miller Cylindrical Stretched (-65°S to 75°N, -192°W to 195°E with Pacific margins)",
+    "map_projection": "Miller Cylindrical Stretched (-60°S to 84°N, -192°W to 195°E with Pacific margins)",
     "world_background": "Contours géographiques réels Natural Earth 110m (126 masses terrestres, domaine public) en trame de points (CanvasPattern 4x) sur Path2D pré-compilé (#board-canvas)",
     "rendering_architecture": "Dual layered Canvas (#board-canvas static cache + #overlay-canvas on-demand dirty rendering, 0% idle CPU)",
     "route_rendering": {
