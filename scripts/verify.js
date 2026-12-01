@@ -61,6 +61,9 @@ function createMockContext() {
     fillRect() {},
     strokeRect() {},
     beginPath() {},
+    closePath() {},
+    rect() {},
+    clip() {},
     moveTo() {},
     lineTo() {},
     arc() {},
@@ -68,6 +71,7 @@ function createMockContext() {
     stroke() {},
     setLineDash() {},
     translate() {},
+    scale() {},
     rotate() {},
     fillText() {},
     strokeText() {},
@@ -143,7 +147,7 @@ sandboxWindow.globalThis = sandboxWindow;
 
 const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
 const scriptMatches = [...html.matchAll(/<script\s+defer\s+src="([^"]+)"><\/script>/g)].map((m) => m[1]);
-assert.strictEqual(scriptMatches.length, 7, 'index.html doit charger les 7 modules dans l’ordre');
+assert.strictEqual(scriptMatches.length, 8, 'index.html doit charger les 8 modules dans l’ordre');
 
 const context = vm.createContext({
   window: sandboxWindow,

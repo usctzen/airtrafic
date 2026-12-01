@@ -24,11 +24,13 @@
 
     // Rendu des routes et des pions (tailles nominales à zoom = 1.0)
     ROUTE_TOTAL_WIDTH: 12,
-    ROUTE_CASING_EXTRA: 2.6,
+    ROUTE_CASING_EXTRA: 2.8,
     COLOR_MAIN_ROUTE: '#0d131d',
-    COLOR_ROUTE_CASING: 'rgba(180, 220, 250, 0.38)',
-    COLOR_BOARD_BG: '#18283e',
-    COLOR_OUTSIDE_BG: '#121f30',
+    COLOR_ROUTE_CASING: 'rgba(195, 230, 255, 0.48)',
+    COLOR_BOARD_BG: '#16263b',
+    COLOR_OUTSIDE_BG: '#101c2b',
+    COLOR_LAND_FILL: '#213852',
+    COLOR_LAND_STROKE: 'rgba(96, 178, 224, 0.38)',
 
     HUB_SQUARE_SIZE: 44,
     EUROPE_BOX_SIZE: 54,

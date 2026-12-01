@@ -29,12 +29,18 @@
 
   const {
     clamp,
+    geoToWorld,
     geoToScreen,
     worldToScreen,
     screenToGeo,
     getVisualScale,
     distToSegment
   } = root.AirTrafic.Projection;
+
+  const WorldContinents = root.AirTrafic.WorldContinents || {
+    LANDMASS_POLYGONS: [],
+    GRATICULES: { parallels: [], meridians: [] }
+  };
 
   const Cursors = root.AirTrafic.Cursors;
 
@@ -62,6 +68,40 @@
       this.boardDirty = true;
       this.overlayDirty = true;
       this.rafScheduled = false;
+
+      // Pré-compilation unique des continents et graticules dans l'espace monde (ultra-rapide au zoom/pan)
+      this.initWorldMapGeometry();
+    }
+
+    initWorldMapGeometry() {
+      this.worldPolygons = WorldContinents.LANDMASS_POLYGONS.map((poly) =>
+        poly.map(([lon, lat]) => geoToWorld(lat, lon))
+      );
+
+      this.worldParallels = (WorldContinents.GRATICULES.parallels || []).map((lat) => ({
+        lat,
+        wy: geoToWorld(lat, 0).y
+      }));
+
+      this.worldMeridians = (WorldContinents.GRATICULES.meridians || []).map((lon) => ({
+        lon,
+        wx: geoToWorld(0, lon).x
+      }));
+
+      if (typeof Path2D !== 'undefined') {
+        const p = new Path2D();
+        for (const poly of this.worldPolygons) {
+          if (poly.length < 2) continue;
+          p.moveTo(poly[0].x, poly[0].y);
+          for (let i = 1; i < poly.length; i++) {
+            p.lineTo(poly[i].x, poly[i].y);
+          }
+          p.closePath();
+        }
+        this.continentsPath2D = p;
+      } else {
+        this.continentsPath2D = null;
+      }
     }
 
     resize() {
@@ -362,6 +402,7 @@
       );
       const boardW = bottomRight.x - topLeft.x;
       const boardH = bottomRight.y - topLeft.y;
+      const zoom = this.camera.zoom;
 
       ctx.save();
 
@@ -369,11 +410,35 @@
       ctx.fillStyle = BOARD_CONFIG.COLOR_BOARD_BG;
       ctx.fillRect(topLeft.x, topLeft.y, boardW, boardH);
 
-      // Repères verticaux très discrets à ±180° (ligne internationale de changement de date)
+      // Découpe stricte à l'intérieur du cadre du plateau
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(topLeft.x, topLeft.y, boardW, boardH);
+      ctx.clip();
+
+      // 1. Grille cartographique discrète (parallèles & méridiens)
+      ctx.lineWidth = 1;
+      for (const p of this.worldParallels) {
+        const sy = (p.wy - this.camera.y) * zoom + h / 2;
+        ctx.strokeStyle = p.lat === 0 ? 'rgba(0, 210, 255, 0.11)' : 'rgba(0, 210, 255, 0.045)';
+        ctx.beginPath();
+        ctx.moveTo(topLeft.x, sy);
+        ctx.lineTo(bottomRight.x, sy);
+        ctx.stroke();
+      }
+      for (const m of this.worldMeridians) {
+        const sx = (m.wx - this.camera.x) * zoom + w / 2;
+        ctx.strokeStyle = m.lon === 0 ? 'rgba(0, 210, 255, 0.09)' : 'rgba(0, 210, 255, 0.045)';
+        ctx.beginPath();
+        ctx.moveTo(sx, topLeft.y);
+        ctx.lineTo(sx, bottomRight.y);
+        ctx.stroke();
+      }
+
+      // Repères verticaux pointillés à ±180° (ligne internationale de changement de date)
       const west180 = geoToScreen(0, -180, this.camera, w, h).x;
       const east180 = geoToScreen(0, 180, this.camera, w, h).x;
-      ctx.strokeStyle = 'rgba(0, 210, 255, 0.10)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(0, 210, 255, 0.12)';
       ctx.setLineDash([5, 7]);
       ctx.beginPath();
       ctx.moveTo(west180, topLeft.y);
@@ -383,8 +448,38 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Cadre double style plateau / écran radar
-      ctx.strokeStyle = 'rgba(0, 210, 255, 0.30)';
+      // 2. Continents et îles (rendu GPU direct en 1 seul appel via Path2D pré-compilé)
+      ctx.save();
+      ctx.translate(w / 2 - this.camera.x * zoom, h / 2 - this.camera.y * zoom);
+      ctx.scale(zoom, zoom);
+
+      ctx.fillStyle = BOARD_CONFIG.COLOR_LAND_FILL;
+      ctx.strokeStyle = BOARD_CONFIG.COLOR_LAND_STROKE;
+      ctx.lineWidth = 1.15 / zoom;
+      ctx.lineJoin = 'round';
+
+      if (this.continentsPath2D) {
+        ctx.fill(this.continentsPath2D);
+        ctx.stroke(this.continentsPath2D);
+      } else {
+        ctx.beginPath();
+        for (const poly of this.worldPolygons) {
+          if (poly.length < 2) continue;
+          ctx.moveTo(poly[0].x, poly[0].y);
+          for (let i = 1; i < poly.length; i++) {
+            ctx.lineTo(poly[i].x, poly[i].y);
+          }
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.restore(); // Fin du clip
+
+      // 3. Cadre double style plateau / écran radar
+      ctx.strokeStyle = 'rgba(0, 210, 255, 0.32)';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(topLeft.x, topLeft.y, boardW, boardH);
 

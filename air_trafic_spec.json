@@ -1023,10 +1023,11 @@
       "max_lat": 75
     },
     "map_projection": "Miller Cylindrical Stretched (-65°S to 75°N, -192°W to 195°E with Pacific margins)",
+    "world_background": "Contours vectoriels légers des continents, grandes îles et graticules pré-compilés en Path2D sur #board-canvas",
     "rendering_architecture": "Dual layered Canvas (#board-canvas static cache + #overlay-canvas on-demand dirty rendering, 0% idle CPU)",
     "route_rendering": {
       "total_width_px": 12,
-      "casing_extra_px": 2.6,
+      "casing_extra_px": 2.8,
       "multi_stripe_rule": "Largeur par bande = totalWidth / N avec recouvrement interne +0.45px anti-fissure, couleurs déduites de airlines",
       "transpacific_cut_rule": "Segment plein + 3 pointillés arrondis + libellé orienté vers [NOM] [CODE] + surbrillance couplée Ouest/Est"
     },
